@@ -1,16 +1,272 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mit projektunivers</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#20343a;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:0 24px}header{background:#18363e;color:#fff;padding:76px 0 64px;position:relative;overflow:hidden}header:after{content:'';position:absolute;right:-70px;top:-150px;width:480px;height:480px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05;pointer-events:none}.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:#b3d4c8}h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.055em;margin:18px 0}header p{max-width:630px;color:#d1e1de;margin:10px 0}header .tagline{font-size:clamp(18px,3vw,26px);color:white}section{padding:44px 0}h2{font-size:32px;letter-spacing:-.04em;margin:0} .intro{color:#596b6d;margin:4px 0 26px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}article{background:white;border:1px solid #e0e4dc;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 20px #18363e08}.art{height:185px;display:grid;place-items:center;overflow:hidden}.art svg{width:100%;height:100%;display:block}.content{padding:24px;display:flex;flex-direction:column;flex:1}.category{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#50776f}h3{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:8px 0}.desc{margin:0 0 18px;color:#495e62}.status{font-size:13px;color:#596b6d;margin-top:auto}.link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;background:#214a4b;padding:11px 16px;border-radius:8px;font-weight:650;align-self:flex-start;margin-top:14px}.link:link,.link:visited,.link:hover,.link:active{color:#fff;background:#214a4b}.link:hover{text-decoration:underline}.link:focus-visible{outline:3px solid #cb8e41;outline-offset:3px}.missing{color:#677775;font-size:14px;margin-top:14px}.note{font-size:12px;color:#6b7775;margin-top:9px}footer{border-top:1px solid #d6ded7;padding:28px 0 40px;color:#657774;font-size:14px}.closing{padding:30px 0;text-align:center} @media(max-width:650px){main{padding:0 18px}header{padding:48px 0}.grid{grid-template-columns:1fr}.art{height:160px}.content{padding:20px}}
-</style><header><main><div class="eyebrow">Nysgerrighed · Kreativitet · Teknologi</div><h1>Mit projektunivers</h1><p class="tagline">Fra idé til virkelighed – i samarbejde med AI.</p><p>En personlig samling af digitale løsninger, kreative eksperimenter og innovative idéer. Skabt gennem nysgerrighed, læring og samarbejde med kunstig intelligens.</p></main></header><main><section><h2>Mine projekter</h2><p class="intro">Fra hverdagens små udfordringer til nye måder at arbejde med data på.</p><div class="grid" id="projects"></div><noscript>Aktivér JavaScript for at se projekterne.</noscript></section><div class="closing"><h2>Nysgerrigheden stopper aldrig.</h2><p class="intro">Nye projekter tilføjes løbende.</p></div><footer>Mit projektunivers · Udviklet i samarbejde med AI<br>Version 1.0</footer></main><script>
-// Centralt projektregister: tilføj eller redigér ét objekt pr. projekt.
-const projects=[
-{name:'Fælles dataplatform',category:'AI & data · Projektdagbog',description:'Følg udviklingen fra idé og arkitekturvalg til praktiske tests med danske grunddata og statistik. Læs om Tal til data, arkitektur, driftsøkonomi og afprøvningen af løbende registerændringer.',status:'Projektdagbog v3.15 · 11. december 2026',url:'https://kennethandersen-beep.github.io/mit-projektunivers/faelles-dataplatform/',verified:false,art:'data'},
-{name:'Byens udvikling',category:'Data & kort',description:'Følg byggeudviklingen omkring Stige, Lumby og Søhus. Se bolig og erhverv på kortet og sammenlign antal bygninger og bygningsareal pr. årti.',status:'Privat pilot · kræver adgang',url:'https://byens-udvikling-odense-n-pilot.kennethandersen.chatgpt.site/',verified:true,art:'data'},
-{name:'Ugentlig madplan',category:'Hverdagsinnovation',description:'Tilbudsbaserede madplaner med opskrifter, priser og indkøbslister – til en nemmere og mere varieret hverdag.',status:'Aktiv løsning · Ugentlig opdatering',url:'https://kenneths-ugentlige-madplan.kennethandersen.chatgpt.site',verified:true,art:'food'},
-{name:'Tal til data',category:'AI & data',description:'Et eksperiment med at udforske data gennem naturligt sprog og gøre information mere tilgængelig med kort og visualiseringer.',docs:'faelles-dataplatform/#status-20261211',status:'Prototype',url:'https://kennethandersen-beep.github.io/tal-til-data/',verified:true,art:'data'},
-{name:'Kommunal udligningssimulator 2027',category:'Kommunal økonomi',description:'Undersøg, hvordan ændringer i kommunens egne input kan påvirke den kommunale udligning. Resultaterne er vejledende.',status:'Version 1.0 · Vejledende scenariesimulator',url:'https://kennethandersen-beep.github.io/kommunal-udligning-2027-test/',verified:true,art:'city'},
-{name:'Gå til Selfie',category:'Humor & kreativitet',description:'Et humoristisk kursuskoncept med et glimt i øjet – om kunsten at tage en selfie.',status:'Kreativt eksperiment',url:'https://gaa-til-selfie.kennethandersen.chatgpt.site',verified:true,art:'camera'},
-{name:'Naturruter på Fyn og øerne',category:'Natur & kort',description:'Find vandreruter på Fyn, Langeland og Ærø, se interessepunkter langs turen, og gem dine egne rutepunkter.',status:'Interaktivt kort',url:'https://kennethandersen-beep.github.io/mit-projektunivers/naturruter/',verified:true,image:'naturruter/kortudsnit.png',imageAlt:'Kort over Fyn, Ærø og Langeland med vandreruter markeret med grønt'},
-{name:'Autocamperpladser i Danmark',category:'Rejser & kort',description:'Find autocamperpladser og campingpladser i Danmark. Søg på pladsnavn eller kommune, og filtrér efter gratis pladser, tømmestation og strøm.',status:'Interaktivt kort',url:'https://kennethandersen-beep.github.io/mit-projektunivers/autocamper/Autocamper.html',verified:true,image:'autocamper/kortudsnit.png',imageAlt:'Danmarkskort med punkter for autocamperpladser og campingpladser'}];
-const artwork={food:['#e8d8bb','<circle cx="250" cy="95" r="78" fill="#f9f7ec"/><circle cx="250" cy="95" r="60" fill="#dedec0"/><path d="M208 105 Q230 22 277 60 T282 130 Q237 160 208 105" fill="#688b65"/><circle cx="231" cy="80" r="18" fill="#d57a50"/><circle cx="275" cy="109" r="14" fill="#e3ad45"/><path d="M140 34v120m-9-120v42m18-42v42M360 34v120" stroke="#8d7659" stroke-width="5" stroke-linecap="round"/>'],data:['#d6e6e2','<rect x="100" y="24" width="300" height="142" rx="12" fill="#fff"/><path d="M121 50h258" stroke="#c3d9d1" stroke-width="3"/><path d="M135 133l42-38 32 19 40-45 34 20" fill="none" stroke="#39857c" stroke-width="5"/><rect x="310" y="100" width="15" height="38" rx="3" fill="#81afa3"/><rect x="333" y="80" width="15" height="58" rx="3" fill="#477d74"/><rect x="356" y="65" width="15" height="73" rx="3" fill="#214a4b"/>'],city:['#dce4eb','<path d="M0 152h500v38H0z" fill="#a9b9a6"/><path d="M100 150V80l60-44 60 44v70M230 150V58h75v92M320 150V93l49-38 49 38v57" fill="#f8f5e9" stroke="#718b91" stroke-width="3"/><path d="M113 78l47-38 48 38M331 91l38-32 38 32" stroke="#b8735d" stroke-width="8" fill="none"/><path d="M250 78h35m-35 18h35m-35 18h35" stroke="#91adb3" stroke-width="5"/>'],camera:['#e8dbea','<rect x="195" y="18" width="110" height="155" rx="16" fill="#51495e"/><rect x="205" y="32" width="90" height="120" rx="8" fill="#fbf1e5"/><circle cx="250" cy="78" r="26" fill="#d8a77d"/><path d="M228 81q22 24 44 0" stroke="#66474a" fill="none" stroke-width="3"/><path d="M219 137q0-35 31-35t31 35" fill="#769c94"/><path d="M130 48l18 18m-28 20h25m205-38l-18 18m28 20h-25" stroke="#9672a5" stroke-width="5" stroke-linecap="round"/>']};
-function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}for(const p of projects){const card=el('article');const art=el('div','art');if(p.image){const img=el('img');img.src=p.image;img.alt=p.imageAlt||'Skærmbillede af '+p.name;img.style='width:100%;height:100%;object-fit:cover';art.append(img)}else{const [bg,shapes]=artwork[p.art]||artwork.data;art.style.background=bg;art.innerHTML=`<svg aria-hidden="true" viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">${shapes}</svg>`}const c=el('div','content');c.append(el('div','category',p.category),el('h3','',p.name),el('p','desc',p.description),el('div','status',p.status));if(p.url&&/^https:\/\//.test(p.url)){const a=el('a','link','Besøg projektet ↗');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';c.append(a);if(!p.verified)c.append(el('div','note','Link endnu ikke verificeret'))}else{c.append(el('div','missing','Projektlink afventer'))}if(p.docs){const doc=el('a','link','Læs projektdagbogen');doc.href=p.docs;c.append(document.createElement('br'),doc)}card.append(art,c);document.getElementById('projects').append(card)}
-</script></html>
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DataUnivers er Kenneths personlige rejse med data og kunstig intelligens – fra nysgerrighed og eksperimenter til indsigt og nye perspektiver.">
+<meta name="theme-color" content="#102b38">
+<title>DataUnivers – Fra data til indsigt og handling</title>
+<style>
+:root{color-scheme:light;--ink:#173440;--navy:#102b38;--teal:#65d5c1;--muted:#687b80;--line:#e0e8e5;--paper:#f5f7f6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+.site-header{background:var(--navy);color:white;position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #5bd6c02c;border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 55px #5bd6c00b,0 0 0 110px #5bd6c008;pointer-events:none}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;position:relative;z-index:2}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:20px;font-weight:780;letter-spacing:-.7px}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#53d5c1,#278b9d);display:grid;place-items:center;color:var(--navy);font-size:20px;font-weight:900}
+.nav-links{display:flex;gap:24px;align-items:center;font-size:13px;color:#c5d5d9}
+.nav-links a{text-decoration:none}
+.nav-links a:hover,.mobile-links a:hover{color:var(--teal)}
+.nav-links .nav-cta{background:var(--teal);color:var(--navy);border-radius:8px;padding:10px 15px;font-weight:780}
+.menu-toggle{display:none;background:transparent;border:1px solid #ffffff50;color:white;border-radius:8px;padding:8px 11px}
+.mobile-links{display:none;position:relative;z-index:2;padding:12px 0 18px;gap:14px;flex-direction:column;font-size:13px;color:#d4e4e6}
+.mobile-links.open{display:flex}
+.hero{padding:72px 0 62px;position:relative;z-index:1}
+.eyebrow,.kicker{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;font-weight:850}
+.eyebrow{color:#66d7c4}
+.hero h1{font-size:clamp(39px,6vw,66px);line-height:1.06;letter-spacing:-2.8px;max-width:760px;margin:20px 0}
+.hero h1 span{color:#67d8c3}
+.hero-copy{color:#c0d0d5;font-size:16px;line-height:1.85;max-width:650px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-secondary{border-color:#ffffff45;color:white;background:#ffffff09}
+.hero-metrics{display:flex;gap:38px;flex-wrap:wrap;margin-top:50px;padding-top:22px;border-top:1px solid #ffffff20}
+.metric strong{font-size:18px;color:white;display:block}
+.metric span{font-size:11px;color:#a8bec4}
+.section{padding:64px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.kicker{color:#278c83}
+h2{font-size:31px;letter-spacing:-1.2px;line-height:1.2;margin:8px 0;color:var(--ink)}
+.section-intro{font-size:13px;line-height:1.8;color:var(--muted);max-width:660px;margin:0}
+.search{width:100%;max-width:315px;padding:11px 14px;border:1px solid #d5dfdd;border-radius:8px;background:white;font-size:12px;outline:none;color:var(--ink)}
+.search:focus{border-color:#279b91;box-shadow:0 0 0 3px #279b911a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid #d6e0df;background:white;border-radius:30px;padding:9px 14px;font-size:10px;color:#52666b;font-weight:750;cursor:pointer}
+.filter.active{background:#173d49;color:white;border-color:#173d49}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.project-card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 3px 12px #16343a06;transition:transform .18s,box-shadow .18s}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #16343a12}.project-card[hidden]{display:none}
+.project-art{height:125px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#e4f0eb,#d6e7e2)}
+.project-art:before,.project-art:after{content:"";position:absolute;border:1px solid #2b81752a;border-radius:50%;width:180px;height:180px}
+.project-art:before{left:-48px;top:-100px}
+.project-art:after{right:-55px;bottom:-130px;width:230px;height:230px}
+.project-art .art-symbol{position:relative;z-index:1;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#ffffffc9;color:#287f78;font-size:27px;box-shadow:0 6px 20px #173d4910}
+.project-art.data{background:linear-gradient(135deg,#d9e9e5,#b9d6cf)}
+.project-art.city{background:linear-gradient(135deg,#e2e8ef,#c7d7e3)}
+.project-art.food{background:linear-gradient(135deg,#f0e5d1,#e5d1ad)}
+.project-art.nature{background:linear-gradient(135deg,#dcebdc,#bfd8bf)}
+.project-art.travel{background:linear-gradient(135deg,#e6e1ef,#d4cde4)}
+.project-art img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.project-content{padding:19px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.category{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#50776f}
+.status{font-size:9px;color:#277767;background:#e9f5ef;padding:5px 8px;border-radius:30px;font-weight:800;white-space:nowrap}
+.status.private{color:#876126;background:#f8f1e2}
+.project-card h3{font-size:16px;line-height:1.3;margin:0 0 8px;letter-spacing:-.35px}
+.project-card p{font-size:11px;line-height:1.75;color:#687b80;margin:0 0 16px;flex:1}
+.card-links{border-top:1px solid #edf0ed;padding-top:12px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.card-links a{font-size:10px;color:#287f78;font-weight:850;text-decoration:none}
+.card-links a:hover{text-decoration:underline}
+.empty-state{display:none;padding:30px;text-align:center;color:#718187;font-size:13px}
+.journey{background:#eaf1ef;padding:65px 0}
+.journey-grid{display:grid;grid-template-columns:1fr .85fr;gap:42px;align-items:center}
+.journey-copy p{font-size:13px;line-height:1.9;color:#64777c}
+.quote{background:#102f3b;border-radius:15px;padding:29px;color:white;position:relative;overflow:hidden}
+.quote:after{content:"D";position:absolute;right:8px;bottom:-75px;font-size:230px;font-weight:900;color:#ffffff09}
+.quote blockquote{font-size:22px;line-height:1.5;letter-spacing:-.5px;margin:0;position:relative;z-index:1}
+.quote small{display:block;margin-top:22px;color:#70d9c6;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;position:relative;z-index:1}
+.platform{padding:66px 0}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.platform-copy p{font-size:13px;line-height:1.85;color:#687b80}
+.platform-box{background:#102f3b;border-radius:15px;padding:24px;color:white}
+.platform-label{font-size:9px;letter-spacing:1.7px;color:#70d9c6;font-weight:850}
+.node{padding:13px;border:1px solid #ffffff29;background:#ffffff0b;border-radius:9px;margin:9px 0;display:flex;align-items:center;gap:12px;font-size:12px}
+.node-icon{background:#2c7779;color:#b8f3e7;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;font-size:16px;flex-shrink:0}
+.node small{display:block;font-size:10px;color:#afc5c8;margin-top:2px}
+.connector{text-align:center;color:#6ed5c2;font-size:17px;height:13px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:25px}
+.benefit{background:#f5f8f6;border:1px solid #e1e9e5;border-radius:11px;padding:16px}
+.benefit .symbol{color:#258a80;font-size:19px}
+.benefit b{font-size:12px;display:block;margin:7px 0 4px}
+.benefit p{font-size:10px;color:#718187;line-height:1.65;margin:0}
+.fun-section{background:#fffaf0;border-top:1px solid #f1e7d4;border-bottom:1px solid #f1e7d4;padding:47px 0}
+.fun-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.fun-card{background:white;border:1px solid #eddfc5;border-radius:13px;padding:17px;display:flex;align-items:center;gap:15px;max-width:410px;width:100%}
+.fun-icon{width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#fff0d6;display:grid;place-items:center;font-size:26px}
+.fun-card h3{font-size:15px;margin:0 0 4px}
+.fun-card p{font-size:10px;line-height:1.6;color:#7a7569;margin:0}
+.fun-card a{display:inline-block;color:#956c31;font-weight:850;font-size:10px;margin-top:7px;text-decoration:none}
+.fun-card a:hover{text-decoration:underline}
+.about{padding:55px 0}
+.about-box{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;justify-content:space-between;gap:25px;align-items:center}
+.about-box p{font-size:12px;color:#687b80;line-height:1.85;max-width:690px}
+.about-mark{min-width:110px}
+.about-mark strong{font-size:28px;font-weight:850;color:#238d83}
+.about-mark span{display:block;font-size:10px;color:#708087}
+footer{background:var(--navy);color:#c0d0d5;padding:28px 0;font-size:10px}
+.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer strong{color:white;font-size:14px}
+:focus-visible{outline:3px solid #c58d42;outline-offset:3px}
+@media(max-width:760px){.nav-links{display:none}.menu-toggle{display:block}.hero{padding:55px 0 45px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-grid,.platform-grid{grid-template-columns:1fr;gap:25px}.section,.journey,.platform{padding:48px 0}.about-box{align-items:flex-start;flex-direction:column}.fun-inner{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none}}
+@media(max-width:490px){.wrap{width:min(100% - 34px,1120px)}.project-grid,.benefits{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}.hero-metrics{gap:20px}h2{font-size:27px}.project-art{height:145px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-card{transition:none}.project-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+<div class="wrap">
+<div class="nav">
+<a class="brand" href="#top" aria-label="DataUnivers – til toppen"><span class="brand-mark">D</span><span>DataUnivers</span></a>
+<nav class="nav-links" aria-label="Hovednavigation">
+<a href="#projects">Mine projekter</a><a href="#journey">Min rejse</a><a href="#platform">Dataplatform</a><a href="#just-for-fun">Lidt for sjov</a>
+<a class="nav-cta" href="#projects">Gå på opdagelse ↗</a>
+</nav>
+<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-links" aria-label="Åbn menu">☰</button>
+</div>
+<nav class="mobile-links" id="mobile-links" aria-label="Mobilnavigation">
+<a href="#projects">Mine projekter</a><a href="#journey">Min rejse</a><a href="#platform">Dataplatform</a><a href="#just-for-fun">Lidt for sjov</a>
+</nav>
+<section class="hero">
+<div class="eyebrow">DATA · AI · NYSGERRIGHED · UDVIKLING</div>
+<h1>Fra data til<br><span>indsigt og nye perspektiver.</span></h1>
+<p class="hero-copy">En rejse i mulighederne med data og kunstig intelligens. Jeg undersøger, hvordan data og AI kan hjælpe os med at forstå komplekse sammenhænge, opdage nye mønstre og skabe indsigt, der gør en forskel.</p>
+<div class="actions"><a class="btn btn-primary" href="#projects">Gå på opdagelse →</a><a class="btn btn-secondary" href="#journey">Læs om min rejse</a></div>
+<div class="hero-metrics">
+<div class="metric"><strong>Nysgerrighed</strong><span>At stille nye spørgsmål</span></div>
+<div class="metric"><strong>Eksperimenter</strong><span>At prøve idéer af</span></div>
+<div class="metric"><strong>Indsigt</strong><span>At opdage nye sammenhænge</span></div>
+</div>
+</section>
+</div>
+</header>
+<main>
+<section class="section wrap" id="projects">
+<div class="section-head">
+<div><div class="kicker">Det, jeg udforsker</div><h2>Mine projekter og eksperimenter</h2><p class="section-intro">En samling af idéer, prototyper og løsninger, der er vokset frem undervejs på rejsen med data og AI.</p></div>
+<input class="search" id="project-search" type="search" placeholder="⌕  Find et projekt..." aria-label="Søg blandt projekter">
+</div>
+<div class="filters" role="group" aria-label="Filtrér projekter">
+<button class="filter active" data-filter="all" aria-pressed="true">Alle projekter</button>
+<button class="filter" data-filter="data" aria-pressed="false">Data og analyse</button>
+<button class="filter" data-filter="society" aria-pressed="false">Samfund og GIS</button>
+<button class="filter" data-filter="everyday" aria-pressed="false">Hverdag og eksperimenter</button>
+</div>
+<div class="project-grid" id="project-grid">
+<article class="project-card" data-category="data" data-name="fælles dataplatform data python duckdb parquet">
+<div class="project-art data"><span class="art-symbol" aria-hidden="true">▦</span></div>
+<div class="project-content"><div class="card-top"><span class="category">AI & data · Fundament</span><span class="status">Under udvikling</span></div><h3>Fælles dataplatform</h3><p>Følg udviklingen fra idé og arkitekturvalg til praktiske tests med danske grunddata og statistik. Et fælles teknisk fundament for data, analyser og genbrugelige komponenter.</p><div class="card-links"><a href="https://kennethandersen-beep.github.io/mit-projektunivers/faelles-dataplatform/">Udforsk projektet ↗</a></div></div>
+</article>
+<article class="project-card" data-category="society" data-name="byens udvikling odense gis kort bygninger">
+<div class="project-art city"><span class="art-symbol" aria-hidden="true">⌖</span></div>
+<div class="project-content"><div class="card-top"><span class="category">Data & kort</span><span class="status private">Privat pilot</span></div><h3>Byens udvikling</h3><p>Følg byggeudviklingen omkring Stige, Lumby og Søhus. Se bolig og erhverv på kortet og sammenlign antal bygninger og bygningsareal pr. årti.</p><div class="card-links"><a href="https://byens-udvikling-odense-n-pilot.kennethandersen.chatgpt.site/" target="_blank" rel="noopener noreferrer">Åbn pilot ↗</a></div><p class="section-intro" style="font-size:10px;margin-top:8px">Kræver adgang til den private pilot.</p></div>
+</article>
+<article class="project-card" data-category="everyday" data-name="ugentlig madplan opskrifter tilbud priser indkøb">
+<div class="project-art food"><span class="art-symbol" aria-hidden="true">✳</span></div>
+<div class="project-content"><div class="card-top"><span class="category">Hverdagsinnovation</span><span class="status">Aktiv</span></div><h3>Ugentlig madplan</h3><p>Tilbudsbaserede madplaner med opskrifter, priser og indkøbslister – et eksperiment med at gøre data anvendelige i hverdagen.</p><div class="card-links"><a href="https://kenneths-ugentlige-madplan.kennethandersen.chatgpt.site/" target="_blank" rel="noopener noreferrer">Åbn madplan ↗</a></div></div>
+</article>
+<article class="project-card" data-category="data" data-name="tal til data kunstig intelligens datafordeler statistik">
+<div class="project-art data"><span class="art-symbol" aria-hidden="true">▥</span></div>
+<div class="project-content"><div class="card-top"><span class="category">AI & data</span><span class="status private">Demonstration</span></div><h3>Tal til data</h3><p>Et eksperiment med at udforske data gennem naturligt sprog og gøre information mere tilgængelig med kort og visualiseringer.</p><div class="card-links"><a href="https://kennethandersen-beep.github.io/tal-til-data/" target="_blank" rel="noopener noreferrer">Se demonstration ↗</a><a href="https://kennethandersen-beep.github.io/mit-projektunivers/faelles-dataplatform/#status-20261211">Læs projektdagbogen ↗</a></div></div>
+</article>
+<article class="project-card" data-category="society" data-name="kommunal udligningssimulator 2027 økonomi kommune">
+<div class="project-art city"><span class="art-symbol" aria-hidden="true">▤</span></div>
+<div class="project-content"><div class="card-top"><span class="category">Kommunal økonomi</span><span class="status">Version 1.0</span></div><h3>Kommunal udligningssimulator 2027</h3><p>Undersøg, hvordan ændringer i kommunens egne input kan påvirke den kommunale udligning. Resultaterne er vejledende.</p><div class="card-links"><a href="https://kennethandersen-beep.github.io/kommunal-udligning-2027-test/" target="_blank" rel="noopener noreferrer">Åbn simulator ↗</a></div></div>
+</article>
+<article class="project-card" data-category="society" data-name="naturruter fyn øerne vandreruter natur kort">
+<div class="project-art nature"><img src="naturruter/kortudsnit.png" alt="Kortudsnit fra Naturruter på Fyn og øerne" loading="lazy"></div>
+<div class="project-content"><div class="card-top"><span class="category">Natur & kort</span><span class="status">Interaktivt kort</span></div><h3>Naturruter på Fyn og øerne</h3><p>Find vandreruter på Fyn, Langeland og Ærø, se interessepunkter langs turen, og gem dine egne rutepunkter.</p><div class="card-links"><a href="https://kennethandersen-beep.github.io/mit-projektunivers/naturruter/">Udforsk kortet ↗</a></div></div>
+</article>
+<article class="project-card" data-category="everyday" data-name="autocamperpladser danmark autocamper camping rejser kort">
+<div class="project-art travel"><img src="autocamper/kortudsnit.png" alt="Kortudsnit fra Autocamperpladser i Danmark" loading="lazy"></div>
+<div class="project-content"><div class="card-top"><span class="category">Rejser & kort</span><span class="status">Interaktivt kort</span></div><h3>Autocamperpladser i Danmark</h3><p>Find autocamperpladser og campingpladser i Danmark. Søg på pladsnavn eller kommune, og filtrér efter gratis pladser, tømmestation og strøm.</p><div class="card-links"><a href="https://kennethandersen-beep.github.io/mit-projektunivers/autocamper/Autocamper.html">Udforsk kortet ↗</a></div></div>
+</article>
+</div>
+<div class="empty-state" id="empty-state" aria-live="polite">Jeg fandt ikke et projekt, der matcher din søgning.</div>
+</section>
+<section class="journey" id="journey">
+<div class="wrap journey-grid">
+<div class="journey-copy"><div class="kicker">Min rejse med data og AI</div><h2>Det begyndte med nysgerrighed.</h2>
+<p>Jeg er optaget af, hvordan data kan fortælle historier, afdække sammenhænge og hjælpe os med at forstå verden bedre.</p>
+<p>Med kunstig intelligens er der åbnet helt nye muligheder for at arbejde med data, udvikle værktøjer og stille spørgsmål, som tidligere var vanskelige at undersøge.</p>
+<p>DataUnivers er stedet, hvor jeg samler denne rejse. Her deler jeg projekter, idéer, eksperimenter og erfaringer – både det, der lykkes, og det, jeg lærer undervejs.</p></div>
+<div class="quote"><blockquote>“Det handler ikke kun om at finde svar. Det handler også om at opdage de spørgsmål, vi endnu ikke har stillet.”</blockquote><small>DataUnivers · Fra data til indsigt og handling</small></div>
+</div>
+</section>
+<section class="platform">
+<div class="wrap">
+<div class="platform-grid" id="platform">
+<div class="platform-copy"><div class="kicker">Det tekniske fundament</div><h2>Ét fundament.<br>Mange muligheder.</h2>
+<p>Bag flere af projekterne ligger en fælles dataplatform. Her undersøger jeg, hvordan data fra forskellige kilder kan indlæses, bearbejdes og anvendes på tværs af analyser og digitale løsninger.</p>
+<p>Python, DuckDB, Parquet og AI-integrationer er blandt de teknologier, der indgår i arbejdet.</p>
+<a class="btn" style="background:#173d49;color:white;margin-top:10px" href="https://kennethandersen-beep.github.io/mit-projektunivers/faelles-dataplatform/">Se dataplatformens dokumentation ↗</a>
+</div>
+<div class="platform-box"><div class="platform-label">ET FÆLLES TEKNISK FUNDAMENT</div>
+<div class="node"><span class="node-icon">◫</span><div><b>Datakilder</b><small>Datafordeleren · Danmarks Statistik</small></div></div><div class="connector">↓</div>
+<div class="node"><span class="node-icon">▦</span><div><b>Dataplatform</b><small>Python · DuckDB · Parquet</small></div></div><div class="connector">↓</div>
+<div class="node"><span class="node-icon">✧</span><div><b>Analyse og AI</b><small>Semantik · MCP · Beslutningsstøtte</small></div></div><div class="connector">↓</div>
+<div class="node" style="border-color:#65d5c1"><span class="node-icon">◈</span><div><b>Indsigt og nye muligheder</b><small>Visualiseringer · Værktøjer · Projekter</small></div></div>
+</div>
+</div>
+<div class="benefits"><div class="benefit"><span class="symbol">⌘</span><b>Genbrug og læring</b><p>Erfaringer og komponenter kan bruges på tværs af projekterne.</p></div><div class="benefit"><span class="symbol">◇</span><b>Eksperimenter</b><p>Mulighed for at afprøve nye teknologier og idéer i praksis.</p></div><div class="benefit"><span class="symbol">◎</span><b>Indsigt</b><p>Fokus på at forstå data og opdage nye sammenhænge.</p></div></div>
+</div>
+</section>
+<section class="fun-section" id="just-for-fun">
+<div class="wrap fun-inner">
+<div><div class="kicker" style="color:#a87937">Et lille sidespring</div><h2>Og lidt for sjov ...</h2><p class="section-intro">For det hele behøver ikke være data, analyser og alvor. Der skal også være plads til et smil.</p></div>
+<article class="fun-card"><div class="fun-icon" aria-hidden="true">😄</div><div><h3>Gå til Selfie</h3><p>En lille, underholdende side, der er lavet for sjov. Ikke alle projekter behøver have et større formål!</p><a href="https://gaa-til-selfie.kennethandersen.chatgpt.site/" target="_blank" rel="noopener noreferrer">Tag et kig ↗</a></div></article>
+</div>
+</section>
+<section class="about wrap">
+<div class="about-box"><div><div class="kicker">Om DataUnivers</div><h2>En rejse uden en fast destination.</h2><p>DataUnivers er mit personlige univers for udforskning, udvikling og eksperimenter med data og kunstig intelligens. Det er et sted, hvor idéer kan prøves af, erfaringer deles og nye muligheder opdages. Ikke alt behøver at være færdigt – det vigtigste er nysgerrigheden og lysten til at lære.</p></div><div class="about-mark"><strong>DU</strong><span>Fra data til indsigt<br>og handling.</span></div></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><div><strong>DataUnivers</strong><div>En rejse med data, AI og nysgerrighed.</div></div><div>© 2026 DataUnivers · dataunivers.dk</div><div>Fra data til indsigt og handling.</div></div></footer>
+<script>
+(function(){
+const toggle=document.getElementById('menu-toggle');
+const mobile=document.getElementById('mobile-links');
+toggle.addEventListener('click',function(){const open=mobile.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Luk menu':'Åbn menu')});
+mobile.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){mobile.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Åbn menu')})});
+// Explicit local navigation for embedded previews.
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+ link.addEventListener('click',function(event){
+  const target=document.getElementById(link.getAttribute('href').slice(1));
+  if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:'auto',block:'start'});
+ });
+});
+const search=document.getElementById('project-search');
+const cards=Array.from(document.querySelectorAll('.project-card'));
+const filters=Array.from(document.querySelectorAll('.filter'));
+let active='all';
+function applyFilters(){
+ const query=search.value.toLocaleLowerCase('da').trim();
+ let visible=0;
+ cards.forEach(function(card){
+  const categoryMatch=active==='all'||card.dataset.category===active;
+  const text=(card.innerText+' '+card.dataset.name).toLocaleLowerCase('da');
+  const searchMatch=!query||text.includes(query);
+  const show=categoryMatch&&searchMatch;
+  card.hidden=!show;
+  if(show)visible++;
+ });
+ document.getElementById('empty-state').style.display=visible?'none':'block';
+}
+filters.forEach(function(button){button.addEventListener('click',function(){
+ active=button.dataset.filter;
+ filters.forEach(function(item){const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});
+ applyFilters();
+})});
+search.addEventListener('input',applyFilters);
+})();
+</script>
+</body>
+</html>
