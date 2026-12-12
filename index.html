@@ -234,6 +234,15 @@ const toggle=document.getElementById('menu-toggle');
 const mobile=document.getElementById('mobile-links');
 toggle.addEventListener('click',function(){const open=mobile.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Luk menu':'Åbn menu')});
 mobile.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){mobile.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Åbn menu')})});
+// Explicit local navigation for embedded previews.
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+ link.addEventListener('click',function(event){
+  const target=document.getElementById(link.getAttribute('href').slice(1));
+  if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:'auto',block:'start'});
+ });
+});
 const search=document.getElementById('project-search');
 const cards=Array.from(document.querySelectorAll('.project-card'));
 const filters=Array.from(document.querySelectorAll('.filter'));
