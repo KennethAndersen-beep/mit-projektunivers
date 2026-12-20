@@ -13,10 +13,9 @@
   panel.innerHTML = `
     <summary>Privatliv og statistik</summary>
     <div>
-      <strong>Frivillig besøgsstatistik</strong>
-      <p>Kladde · Statistik er slået fra. Du kan afprøve valget her.</p>
-      <p>Med dit ja bruger jeg Cloudflare Web Analytics til at tælle besøg og se,
-      hvilke sider der læses, og hvor hurtigt de vises. Du kan bruge hele siden uden at vælge.</p>
+      <strong>Kladde · Statistik er slået fra</strong>
+      <p>Med dit ja må jeg bruge Cloudflare Web Analytics til at måle besøg og hastighed.
+      Valget er frivilligt og kan ændres her.</p>
       <details>
         <summary>Hvordan behandles oplysningerne?</summary>
         <p>Udkast · Kenneth Andersen er projektejer. Dataansvarlig, kontakt og aftaledækning
