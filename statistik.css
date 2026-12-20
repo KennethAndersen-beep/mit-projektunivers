@@ -1,0 +1,31 @@
+#du-statistik {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 16px;
+  background: #edf5f2;
+  color: #143941;
+  border: 0;
+  border-radius: 0;
+  font: 16px/1.5 system-ui, sans-serif;
+  text-align: left;
+}
+#du-statistik > * { max-width: 700px; margin: auto; }
+#du-statistik > div { padding: 4px 0 16px; }
+#du-statistik summary { padding: 10px 0; cursor: pointer; font: bold 16px/24px system-ui; text-decoration: underline; }
+#du-statistik p { margin: 8px 0; color: inherit; font: inherit; }
+#du-statistik details { background: white; padding: 0 12px; border-radius: 8px; }
+#du-statistik .du-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#du-statistik button {
+  background: #164750;
+  color: white;
+  padding: 10px 4px;
+  font: 600 16px/24px system-ui;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#du-statistik :focus-visible { outline: 3px solid #b54c00; outline-offset: 2px; }
+#kort ~ #du-statistik { position: fixed; inset: auto 0 0; max-height: 40dvh; overflow: auto; z-index: 3; }
+body:has(#du-statistik) #kort { height: calc(100dvh - var(--du-height, 44px)); }
+body:has(#du-statistik) :is(#forklaring, #kort-hjaelp) { bottom: calc(42px + var(--du-height, 44px)); }
+body:has(#du-statistik) :is(#filtre, #rutesoegning) { max-height: calc(100dvh - var(--du-height, 44px) - 145px); overflow: auto; }
