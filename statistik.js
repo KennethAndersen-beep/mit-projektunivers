@@ -43,9 +43,33 @@
   let started = false;
   let stopped = false;
   let timer;
+  const veto = key + '-afvist';
+  let denied = false;
+  let channel;
+  try {
+    channel = new BroadcastChannel(key);
+    channel.onmessage = () => {
+      blockStaleConsent();
+      sync();
+    };
+  } catch { /* Lagringshændelser fungerer stadig ved vellykket skrivning. */ }
+
+  // Hvis en gammel accept ikke kan fjernes, må fanen ikke genbruge den.
+  // Prøv igen efter navigation, før en eventuel accept læses.
+  function blockStaleConsent() {
+    denied = true;
+    stop();
+    try { sessionStorage.setItem(veto, '1'); } catch {}
+  }
 
   function read() {
     try {
+      if (sessionStorage.getItem(veto)) {
+        localStorage.removeItem(key);
+        if (localStorage.getItem(key) === null) sessionStorage.removeItem(veto);
+        return null;
+      }
+      if (denied) return null;
       const item = JSON.parse(localStorage.getItem(key));
       const age = Date.now() - item?.time;
       if (item?.version === version && Number.isSafeInteger(item.time) &&
@@ -62,7 +86,8 @@
     // af dokumentets forbindelser til egne ressourcer og eksisterende kortdata.
     const policy = document.createElement('meta');
     policy.httpEquiv = 'Content-Security-Policy';
-    policy.content = "connect-src 'self' blob: data: https://tiles.openfreemap.org https://geofa.geodanmark.dk https://raw.githubusercontent.com";
+    policy.content = "connect-src 'self' blob: data: https://tiles.openfreemap.org https://geofa.geodanmark.dk https://raw.githubusercontent.com; " +
+      "img-src 'self' blob: data: https://tiles.openfreemap.org";
     document.head.append(policy);
   }
 
@@ -87,11 +112,15 @@
   function choose(allow) {
     if (!allow) stop();
     try {
+      sessionStorage.removeItem(veto);
+      denied = false;
       localStorage.setItem(key, JSON.stringify({allow, version, time: Date.now()}));
       if (read()?.allow !== allow) throw new Error();
     } catch {
       stop();
+      blockStaleConsent();
       try { localStorage.removeItem(key); } catch {}
+      channel?.postMessage('stop');
       status.textContent = 'Valget kunne ikke gemmes. Statistik er blokeret på denne side. Slet evt. tidligere valg i browseren.';
       return;
     }
